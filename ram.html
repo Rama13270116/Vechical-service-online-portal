@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle Service Booking</title>
+
+<style>
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+    background: linear-gradient(to right, #2193b0, #6dd5ed);
+}
+
+/* ===== Navbar ===== */
+nav {
+    background: #0a2540;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav h2 {
+    font-size: 22px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #6dd5ed;
+}
+
+/* ===== Main Container ===== */
+.main {
+    padding: 30px;
+}
+
+/* ===== Service Cards ===== */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    color: #0a2540;
+}
+
+/* ===== Booking Form ===== */
+.form-container {
+    max-width: 450px;
+    background: white;
+    padding: 25px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0a2540;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2193b0;
+}
+
+/* ===== Button ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2193b0;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0a2540;
+}
+
+/* ===== Success Message ===== */
+.success {
+    margin-top: 15px;
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 40px;
+    background: #0a2540;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav>
+    <h2>🚗 AutoCare</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Book</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<div class="main">
+
+<!-- ===== Service Cards ===== -->
+<div class="services">
+    <div class="card">
+        <h3>🔧 General Service</h3>
+        <p>Complete vehicle checkup</p>
+    </div>
+    <div class="card">
+        <h3>🛢 Oil Change</h3>
+        <p>Engine oil replacement</p>
+    </div>
+    <div class="card">
+        <h3>🚿 Washing</h3>
+        <p>Interior & exterior wash</p>
+    </div>
+    <div class="card">
+        <h3>🛠 Repair</h3>
+        <p>All type of repairs</p>
+    </div>
+</div>
+
+<!-- ===== Booking Form ===== -->
+<div class="form-container">
+    <h2>Book Service</h2>
+
+    <form onsubmit="return bookService()">
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile" required>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Vehicle Type</label>
+        <select>
+            <option>Bike</option>
+            <option>Car</option>
+        </select>
+
+        <label>Service Type</label>
+        <select>
+            <option>General Service</option>
+            <option>Oil Change</option>
+            <option>Washing</option>
+            <option>Repair</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" required>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <p id="msg" class="success"></p>
+</div>
+
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+    © 2025 AutoCare Vehicle Service Portal
+</footer>
+
+<script>
+function bookService() {
+    var mobile = document.getElementById("mobile").value;
+
+    if (mobile.length != 10 || isNaN(mobile)) {
+        alert("Enter valid 10-digit mobile number");
+        return false;
+    }
+
+    document.getElementById("msg").innerHTML =
+        "✅ Booking Successful!";
+
+    return false;
+}
+</script>
+
+</body>
+</html>
